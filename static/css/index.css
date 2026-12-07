@@ -107,6 +107,19 @@ body {
     height: 100%;
 }
 
+.paired-render-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #111;
+}
+
+.sequence-tabs .nav-link,
+.qualitative-caption {
+  font-family: "Times New Roman", Times, serif;
+}
+
 .publication-body img {
 }
 

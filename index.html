@@ -4,10 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="GCD-SLAM: Globally Consistent Calibration-Free
-Dynamic Visual SLAM with 3D Foundation Model">
-  <meta name="keywords" content="GCD-SLAM: Globally Consistent Calibration-Free
-Dynamic Visual SLAM with 3D Foundation Model">
+        content="GCD-SLAM: Calibration-Free Dynamic SLAM with 3D Foundation Model for Globally Consistent, Photorealistic Reconstruction">
+  <meta name="keywords" content="GCD-SLAM: Calibration-Free Dynamic SLAM with 3D Foundation Model for Globally Consistent, Photorealistic Reconstruction">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GCD-SLAM</title>
 
@@ -61,64 +59,17 @@ Dynamic Visual SLAM with 3D Foundation Model">
   <script src="./static/js/dics.original.js"></script>
 
   <script>
-    function switchWildSlamSeq(index) {
-      // Hide all tab panes
-      const tabPanes = document.querySelectorAll('.tab-pane');
-      tabPanes.forEach(pane => {
-        pane.style.display = 'none';
-        pane.classList.remove('active');
+    function switchSequence(group, sequence) {
+      document.querySelectorAll(`[data-sequence-group="${group}"]`).forEach(pane => {
+        const active = pane.dataset.sequence === sequence;
+        pane.style.display = active ? 'block' : 'none';
+        pane.classList.toggle('active', active);
+        const video = pane.querySelector('video');
+        if (video && !active) video.pause();
+        if (video && active) video.play().catch(() => {});
       });
-      
-      // Remove active class from all nav items
-      const navItems = document.querySelectorAll('.nav-item');
-      navItems.forEach(item => {
-        item.classList.remove('active');
-      });
-      
-      // Show the selected tab pane and set the tab as active
-      if (index === 0) {
-        document.getElementById('Any1').style.display = 'block';
-        document.getElementById('Any1').classList.add('active');
-      } else if (index === 1) {
-        document.getElementById('Any2').style.display = 'block';
-        document.getElementById('Any2').classList.add('active');
-      } else if (index === 2) {
-        document.getElementById('Ball').style.display = 'block';
-        document.getElementById('Ball').classList.add('active');
-      } else if (index === 3) {
-        document.getElementById('Crowd').style.display = 'block';
-        document.getElementById('Crowd').classList.add('active');
-      } else if (index === 4) {
-        document.getElementById('Person').style.display = 'block';
-        document.getElementById('Person').classList.add('active');
-      } else if (index === 5) {
-        document.getElementById('Racket').style.display = 'block';
-        document.getElementById('Racket').classList.add('active');
-      } else if (index === 6) {
-        document.getElementById('Stones').style.display = 'block';
-        document.getElementById('Stones').classList.add('active');
-      } else if (index === 7) {
-        document.getElementById('Table1').style.display = 'block';
-        document.getElementById('Table1').classList.add('active');
-      } else if (index === 8) {
-        document.getElementById('Table2').style.display = 'block';
-        document.getElementById('Table2').classList.add('active');
-      } else if (index === 9) {
-        document.getElementById('Umbrella').style.display = 'block';
-        document.getElementById('Umbrella').classList.add('active');
-      }
-      
-      // Set the clicked nav item as active
-      document.querySelectorAll('.nav-item')[index].classList.add('active');
-      
-      // Trigger resize for videos that might be visible now
-      const videos = document.querySelectorAll('.video');
-      videos.forEach(video => {
-        if (video.offsetParent !== null) {  // Check if video is visible
-          if (typeof resizeAndPlay === 'function') {
-            resizeAndPlay(video);
-          }
-        }
+      document.querySelectorAll(`[data-tab-group="${group}"]`).forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.sequence === sequence);
       });
     }
   </script>
@@ -234,6 +185,7 @@ Dynamic Visual SLAM with 3D Foundation Model">
 
 
 
+<!-- First online video is intentionally hidden for this revision.
 <section class="section">
   <div class="container is-max-desktop">      <!-- ① -->
 
@@ -265,6 +217,7 @@ Dynamic Visual SLAM with 3D Foundation Model">
 
   </div> <!-- ① -->
 </section>
+-->
 
 <section class="section">
   <div class="container is-max-desktop">
@@ -377,108 +330,43 @@ Dynamic Visual SLAM with 3D Foundation Model">
           </div>
         </div>
 
-        <h3 class="title is-3">WildGS-SLAM Dynamic Dataset</h3>
-        
-        <div class="container is-max-desktop">
-          <!-- Navigation tabs with Bootstrap-style -->
-          <ul class="nav nav-tabs nav-fill nav-justified" id="dataset-tabs">
-            <li class="nav-item active">
-              <a class="nav-link" onclick="switchWildSlamSeq(2)">Ball</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" onclick="switchWildSlamSeq(3)">Crowd</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" onclick="switchWildSlamSeq(4)">Person</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" onclick="switchWildSlamSeq(5)">Racket</a>
-            </li>
+        <h3 class="title is-4">WildGS-SLAM</h3>
+        <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="wildgs-tabs">
+          <li class="nav-item active" data-tab-group="wildgs" data-sequence="ANYmal1"><a class="nav-link" onclick="switchSequence('wildgs','ANYmal1')">ANYmal1</a></li>
+          <li class="nav-item" data-tab-group="wildgs" data-sequence="ball"><a class="nav-link" onclick="switchSequence('wildgs','ball')">Ball</a></li>
+          <li class="nav-item" data-tab-group="wildgs" data-sequence="crowd"><a class="nav-link" onclick="switchSequence('wildgs','crowd')">Crowd</a></li>
+          <li class="nav-item" data-tab-group="wildgs" data-sequence="person_tracking"><a class="nav-link" onclick="switchSequence('wildgs','person_tracking')">Person</a></li>
+          <li class="nav-item" data-tab-group="wildgs" data-sequence="racket"><a class="nav-link" onclick="switchSequence('wildgs','racket')">Racket</a></li>
+          <li class="nav-item" data-tab-group="wildgs" data-sequence="umbrella"><a class="nav-link" onclick="switchSequence('wildgs','umbrella')">Umbrella</a></li>
+        </ul>
+        <div class="tab-content sequence-content">
+          <div class="tab-pane active" data-sequence-group="wildgs" data-sequence="ANYmal1"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/wildgs_ANYmal1.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="ball" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/wildgs_ball.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="crowd" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/wildgs_crowd.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="person_tracking" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/wildgs_person_tracking.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="racket" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/wildgs_racket.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="umbrella" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/wildgs_umbrella.mp4"></video></div>
+        </div>
 
-            <li class="nav-item">
-              <a class="nav-link" onclick="switchWildSlamSeq(9)">Umbrella</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" onclick="switchWildSlamSeq(0)">ANYmal1</a>
-            </li>
-          </ul>
-
-          <!-- Content container -->
-          <div class="tab-content">
-            <div class="tab-pane" id="Any1" style="display: none;">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="Any1Video" loop playsinline autoplay muted src="static/videos/ANYmal1.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="Any1VideoMerge"></canvas>
-                </div> 
-              </div>
-            </div>
-
-            <div class="tab-pane active" id="Ball">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="BallVideo" loop playsinline autoplay muted src="static/videos/ball1.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="BallVideoMerge"></canvas>
-                </div>
-              </div>
-            </div>
-            
-            <div class="tab-pane" id="Crowd" style="display: none;">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="CrowdVideo" loop playsinline autoplay muted src="static/videos/crowd.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="CrowdVideoMerge"></canvas>
-                </div>
-              </div>
-            </div>
-            
-            <div class="tab-pane" id="Person" style="display: none;">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="PersonVideo" loop playsinline autoplay muted src="static/videos/person.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="PersonVideoMerge"></canvas>
-                </div>
-              </div>
-            </div>
-            
-            <div class="tab-pane" id="Racket" style="display: none;">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="RacketVideo" loop playsinline autoplay muted src="static/videos/racket.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="RacketVideoMerge"></canvas>
-                </div>
-              </div>
-            </div>
-            
-            <div class="tab-pane" id="Umbrella" style="display: none;">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="UmbrellaVideo" loop playsinline autoplay muted src="static/videos/umbrella.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="UmbrellaVideoMerge"></canvas>
-                </div>
-              </div>
-            </div>
-
-
-
-        <p style="margin-top: -60px">
-          <div style="height: 50px;"></div> 
-          <h3 class="title is-4">TUM RGB-D Dataset</h3>
-        </p>
-
-        <h3 class="title is-5">rgbd_dataset_freiburg3_walking_half</h3>
-        <p style="margin-top: -60px">
-          <div class="container is-max-desktop">
-            <div class="hero-body">
-              <div class="columns is-centered has-text-centered">
-                <div class="column is-full-width">
-                  <video class="video" width="50%" id="wh" loop playsinline autoplay muted src="static/videos/TUM_wh.mp4" onplay="resizeAndPlay(this)" style="height: 0px;"></video>
-                  <canvas height=0 class="videoMerge" id="whMerge"></canvas>
-                </div> 
-              </div> 
-            </div> 
-          </div> 
-        </p>
+        <h3 class="title is-4" style="margin-top: 2rem">Bonn Dynamic Dataset</h3>
+        <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="bonn-tabs">
+          <li class="nav-item active" data-tab-group="bonn" data-sequence="balloon"><a class="nav-link" onclick="switchSequence('bonn','balloon')">Balloon</a></li>
+          <li class="nav-item" data-tab-group="bonn" data-sequence="balloon2"><a class="nav-link" onclick="switchSequence('bonn','balloon2')">Balloon2</a></li>
+          <li class="nav-item" data-tab-group="bonn" data-sequence="crowd"><a class="nav-link" onclick="switchSequence('bonn','crowd')">Crowd</a></li>
+          <li class="nav-item" data-tab-group="bonn" data-sequence="crowd2"><a class="nav-link" onclick="switchSequence('bonn','crowd2')">Crowd2</a></li>
+          <li class="nav-item" data-tab-group="bonn" data-sequence="moving_nonobstructing_box"><a class="nav-link" onclick="switchSequence('bonn','moving_nonobstructing_box')">Box</a></li>
+          <li class="nav-item" data-tab-group="bonn" data-sequence="moving_nonobstructing_box2"><a class="nav-link" onclick="switchSequence('bonn','moving_nonobstructing_box2')">Box2</a></li>
+          <li class="nav-item" data-tab-group="bonn" data-sequence="person_tracking"><a class="nav-link" onclick="switchSequence('bonn','person_tracking')">Person</a></li>
+        </ul>
+        <div class="tab-content sequence-content">
+          <div class="tab-pane active" data-sequence-group="bonn" data-sequence="balloon"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_balloon.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="bonn" data-sequence="balloon2" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_balloon2.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="bonn" data-sequence="crowd" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_crowd.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="bonn" data-sequence="crowd2" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_crowd2.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="bonn" data-sequence="moving_nonobstructing_box" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_moving_nonobstructing_box.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="bonn" data-sequence="moving_nonobstructing_box2" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_moving_nonobstructing_box2.mp4"></video></div>
+          <div class="tab-pane" data-sequence-group="bonn" data-sequence="person_tracking" style="display:none"><video class="paired-render-video" controls playsinline preload="metadata" src="static/videos/bonn_person_tracking.mp4"></video></div>
+        </div>
 
 
       </div>
@@ -494,125 +382,59 @@ Dynamic Visual SLAM with 3D Foundation Model">
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Visual Comparisons</h2>
-
-    <div class="content has-text-justified">
-      <p></p>
-    </div>
-
-    <div class="columns is-centered">
-
-      <div class="column">
-        <div class="content">
-          <div class="columns is-centered">
-            <div class="column is-full-width">
-
-
-              <div id="example1" class="bal-container-small" style="margin-top: 20px;">
-
-                  <div class="bal-after">
-                    <img src="static/videos/nvs_0002.png">
-                    <div class="bal-afterPosition afterLabel">
-                      Ours
-                    </div>
-                  </div>
-
-                  <div class="bal-before">
-                    <div class="bal-before-inset">
-                      <img src="static/videos/nvs_0002_wild.png">
-                      <div class="bal-beforePosition beforeLabel">
-                        WildGS-SLAM
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="bal-handle">
-                    <span class="handle-left-arrow"></span>
-                    <span class="handle-right-arrow"></span>
-                  </div>
-
-                </div>
-
-                <div id="example2" class="bal-container-small" style="margin-top: 20px;">
-
-                  <div class="bal-after">
-                    <img src="static/videos/nvs_0006_wild.png">
-                    <div class="bal-afterPosition afterLabel">
-                      Ours
-                    </div>
-                  </div>
-
-                  <div class="bal-before">
-                    <div class="bal-before-inset">
-                      <img src="static/videos/nvs_0006_wild_render.png">
-                      <div class="bal-beforePosition beforeLabel">
-                        WildGS-SLAM
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="bal-handle">
-                    <span class="handle-left-arrow"></span>
-                    <span class="handle-right-arrow"></span>
-                  </div>
-
-                </div>
-
-                <div id="example3" class="bal-container-small" style="margin-top: 20px;">
-
-                  <div class="bal-after">
-                    <img src="static/videos/render_198.0.png">
-                    <div class="bal-afterPosition afterLabel">
-                      Ours
-                    </div>
-                  </div>
-
-                  <div class="bal-before">
-                    <div class="bal-before-inset">
-                      <img src="static/videos/video_idx_16_kf_idx_198_render.png">
-                      <div class="bal-beforePosition beforeLabel">
-                        WildGS-SLAM
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="bal-handle">
-                    <span class="handle-left-arrow"></span>
-                    <span class="handle-right-arrow"></span>
-                  </div>
-
-                </div>
-
-              <div id="example4" class="bal-container-small">
-
-                <div class="bal-after">
-                  <img src="static/videos/any1our.png">
-                  <div class="bal-afterPosition afterLabel">
-                    Ours
-                  </div>
-                </div>
-
-                <div class="bal-before">
-                  <div class="bal-before-inset">
-                    <img src="static/videos/any1wild.png">
-                    <div class="bal-beforePosition beforeLabel">
-                      WildGS-SLAM
-                    </div>
-                  </div>
-                </div>
-
-                <div class="bal-handle">
-                  <span class="handle-left-arrow"></span>
-                  <span class="handle-right-arrow"></span>
-                </div>
-
-              </div>
-
-
-            </div>
-          </div>
+    <h3 class="title is-4">TUM RGB-D</h3>
+    <div class="columns is-multiline">
+      <div class="column is-half">
+        <div id="example1" class="bal-container-small">
+          <div class="bal-after"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
         </div>
+        <p class="has-text-centered qualitative-caption">freiburg1_desk</p>
       </div>
-
+      <div class="column is-half">
+        <div id="example2" class="bal-container-small">
+          <div class="bal-after"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        </div>
+        <p class="has-text-centered qualitative-caption">freiburg1_floor</p>
+      </div>
+      <div class="column is-half">
+        <div id="example3" class="bal-container-small">
+          <div class="bal-after"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        </div>
+        <p class="has-text-centered qualitative-caption">Waymo · 10061305430875486848_1080_000_1100_000 · frame 150</p>
+      </div>
+    </div>
+    <h3 class="title is-4" style="margin-top: 1.5rem">ScanNet</h3>
+    <div class="columns is-multiline">
+      <div class="column is-half">
+        <div id="example4" class="bal-container-small">
+          <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        </div>
+        <p class="has-text-centered qualitative-caption">scene0059_00 · frame 570</p>
+      </div>
+      <div class="column is-half">
+        <div id="example5" class="bal-container-small">
+          <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        </div>
+        <p class="has-text-centered qualitative-caption">scene0181_00 · frame 360</p>
+      </div>
+      <div class="column is-half">
+        <div id="example6" class="bal-container-small">
+          <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        </div>
+        <p class="has-text-centered qualitative-caption">scene0207_00 · frame 570</p>
+      </div>
     </div>
   </div>
 </section>
@@ -728,6 +550,12 @@ Dynamic Visual SLAM with 3D Foundation Model">
     });
     new BeforeAfter({
           id: '#example4'
+    });
+    new BeforeAfter({
+          id: '#example5'
+    });
+    new BeforeAfter({
+          id: '#example6'
     });
 
 </script>
