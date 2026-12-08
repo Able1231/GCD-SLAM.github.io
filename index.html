@@ -270,7 +270,7 @@
     <!-- Results. -->
     <div class="columns is-centered ">
       <div class="column is-full-width">
-        <h2 class="title is-3 has-text-centered" style="margin-top: -30px">Offline Render Result</h2>
+        <h2 class="title is-3 has-text-centered" style="margin-top: -30px">Render Result</h2>
 
         <h3 class="title is-4">Nerf On-the-go Dataset</h3>
 
@@ -351,68 +351,68 @@
     <h2 class="title is-3 has-text-centered">Visual Comparisons</h2>
     <div class="columns is-multiline">
       <div class="column is-half">
-        <div class="qualitative-comparison">
-          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_gt.png" alt="TUM desk ground truth"><figcaption>GT</figcaption></figure>
-          <div id="example1" class="bal-container-small">
-            <div class="bal-after"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
-          </div>
+        <div class="qualitative-slider" data-three-way-slider>
+          <img class="slider-artdeco" src="static/images/gcd_qualitative/tum_desk_1305031452.791720_artdeco.png" alt="ARTDECO">
+          <img class="slider-ours" src="static/images/gcd_qualitative/tum_desk_1305031452.791720_ours.png" alt="Ours">
+          <img class="slider-gt" src="static/images/gcd_qualitative/tum_desk_1305031452.791720_gt.png" alt="Ground truth">
+          <div class="slider-label slider-label-gt">GT</div><div class="slider-label slider-label-ours">Ours</div><div class="slider-label slider-label-artdeco">ARTDECO</div>
+          <button class="slider-divider" data-divider="gt" type="button" role="slider" aria-label="GT and Ours boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="33" style="left:33.3%"><span></span></button>
+          <button class="slider-divider" data-divider="ours" type="button" role="slider" aria-label="Ours and ARTDECO boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="67" style="left:66.7%"><span></span></button>
         </div>
         <p class="has-text-centered qualitative-caption">TUM · freiburg1_desk</p>
       </div>
       <div class="column is-half">
-        <div class="qualitative-comparison">
-          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_gt.png" alt="TUM floor ground truth"><figcaption>GT</figcaption></figure>
-          <div id="example2" class="bal-container-small">
-            <div class="bal-after"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
-          </div>
+        <div class="qualitative-slider" data-three-way-slider>
+          <img class="slider-artdeco" src="static/images/gcd_qualitative/tum_floor_1305033527.670034_artdeco.png" alt="ARTDECO">
+          <img class="slider-ours" src="static/images/gcd_qualitative/tum_floor_1305033527.670034_ours.png" alt="Ours">
+          <img class="slider-gt" src="static/images/gcd_qualitative/tum_floor_1305033527.670034_gt.png" alt="Ground truth">
+          <div class="slider-label slider-label-gt">GT</div><div class="slider-label slider-label-ours">Ours</div><div class="slider-label slider-label-artdeco">ARTDECO</div>
+          <button class="slider-divider" data-divider="gt" type="button" role="slider" aria-label="GT and Ours boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="33" style="left:33.3%"><span></span></button>
+          <button class="slider-divider" data-divider="ours" type="button" role="slider" aria-label="Ours and ARTDECO boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="67" style="left:66.7%"><span></span></button>
         </div>
         <p class="has-text-centered qualitative-caption">TUM · freiburg1_floor</p>
       </div>
       <div class="column is-half">
-        <div class="qualitative-comparison">
-          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_000150_gt.jpg" alt="Waymo ground truth"><figcaption>GT</figcaption></figure>
-          <div id="example3" class="bal-container-small">
-            <div class="bal-after"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
-          </div>
+        <div class="qualitative-slider" data-three-way-slider>
+          <img class="slider-artdeco" src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_artdeco.png" alt="ARTDECO">
+          <img class="slider-ours" src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_ours.png" alt="Ours">
+          <img class="slider-gt" src="static/images/gcd_qualitative/waymo_10061305430875486848_000150_gt.jpg" alt="Ground truth">
+          <div class="slider-label slider-label-gt">GT</div><div class="slider-label slider-label-ours">Ours</div><div class="slider-label slider-label-artdeco">ARTDECO</div>
+          <button class="slider-divider" data-divider="gt" type="button" role="slider" aria-label="GT and Ours boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="33" style="left:33.3%"><span></span></button>
+          <button class="slider-divider" data-divider="ours" type="button" role="slider" aria-label="Ours and ARTDECO boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="67" style="left:66.7%"><span></span></button>
         </div>
         <p class="has-text-centered qualitative-caption">Waymo · 10061305430875486848</p>
       </div>
       <div class="column is-half">
-        <div class="qualitative-comparison">
-          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_gt.jpg" alt="ScanNet scene 0059 ground truth"><figcaption>GT</figcaption></figure>
-          <div id="example4" class="bal-container-small">
-            <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
-          </div>
+        <div class="qualitative-slider" data-three-way-slider>
+          <img class="slider-artdeco" src="static/images/gcd_qualitative/scannet_scene0059_00_000570_artdeco.png" alt="ARTDECO">
+          <img class="slider-ours" src="static/images/gcd_qualitative/scannet_scene0059_00_000570_ours.png" alt="Ours">
+          <img class="slider-gt" src="static/images/gcd_qualitative/scannet_scene0059_00_000570_gt.jpg" alt="Ground truth">
+          <div class="slider-label slider-label-gt">GT</div><div class="slider-label slider-label-ours">Ours</div><div class="slider-label slider-label-artdeco">ARTDECO</div>
+          <button class="slider-divider" data-divider="gt" type="button" role="slider" aria-label="GT and Ours boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="33" style="left:33.3%"><span></span></button>
+          <button class="slider-divider" data-divider="ours" type="button" role="slider" aria-label="Ours and ARTDECO boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="67" style="left:66.7%"><span></span></button>
         </div>
         <p class="has-text-centered qualitative-caption">ScanNet · scene0059_00</p>
       </div>
       <div class="column is-half">
-        <div class="qualitative-comparison">
-          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_gt.jpg" alt="ScanNet scene 0181 ground truth"><figcaption>GT</figcaption></figure>
-          <div id="example5" class="bal-container-small">
-            <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
-          </div>
+        <div class="qualitative-slider" data-three-way-slider>
+          <img class="slider-artdeco" src="static/images/gcd_qualitative/scannet_scene0181_00_000360_artdeco.png" alt="ARTDECO">
+          <img class="slider-ours" src="static/images/gcd_qualitative/scannet_scene0181_00_000360_ours.png" alt="Ours">
+          <img class="slider-gt" src="static/images/gcd_qualitative/scannet_scene0181_00_000360_gt.jpg" alt="Ground truth">
+          <div class="slider-label slider-label-gt">GT</div><div class="slider-label slider-label-ours">Ours</div><div class="slider-label slider-label-artdeco">ARTDECO</div>
+          <button class="slider-divider" data-divider="gt" type="button" role="slider" aria-label="GT and Ours boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="33" style="left:33.3%"><span></span></button>
+          <button class="slider-divider" data-divider="ours" type="button" role="slider" aria-label="Ours and ARTDECO boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="67" style="left:66.7%"><span></span></button>
         </div>
         <p class="has-text-centered qualitative-caption">ScanNet · scene0181_00</p>
       </div>
       <div class="column is-half">
-        <div class="qualitative-comparison">
-          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_gt.jpg" alt="ScanNet scene 0207 ground truth"><figcaption>GT</figcaption></figure>
-          <div id="example6" class="bal-container-small">
-            <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
-          </div>
+        <div class="qualitative-slider" data-three-way-slider>
+          <img class="slider-artdeco" src="static/images/gcd_qualitative/scannet_scene0207_00_000570_artdeco.png" alt="ARTDECO">
+          <img class="slider-ours" src="static/images/gcd_qualitative/scannet_scene0207_00_000570_ours.png" alt="Ours">
+          <img class="slider-gt" src="static/images/gcd_qualitative/scannet_scene0207_00_000570_gt.jpg" alt="Ground truth">
+          <div class="slider-label slider-label-gt">GT</div><div class="slider-label slider-label-ours">Ours</div><div class="slider-label slider-label-artdeco">ARTDECO</div>
+          <button class="slider-divider" data-divider="gt" type="button" role="slider" aria-label="GT and Ours boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="33" style="left:33.3%"><span></span></button>
+          <button class="slider-divider" data-divider="ours" type="button" role="slider" aria-label="Ours and ARTDECO boundary" aria-valuemin="10" aria-valuemax="90" aria-valuenow="67" style="left:66.7%"><span></span></button>
         </div>
         <p class="has-text-centered qualitative-caption">ScanNet · scene0207_00</p>
       </div>
@@ -524,23 +524,58 @@
       document.querySelectorAll('.tab-pane.active .video-comparison video')
         .forEach(resizeAndPlay);
     });
-    new BeforeAfter({
-        id: '#example1'
-    });
-    new BeforeAfter({
-          id: '#example2'
-    });
-    new BeforeAfter({
-          id: '#example3'
-    });
-    new BeforeAfter({
-          id: '#example4'
-    });
-    new BeforeAfter({
-          id: '#example5'
-    });
-    new BeforeAfter({
-          id: '#example6'
+    document.querySelectorAll('[data-three-way-slider]').forEach(slider => {
+      const gtDivider = slider.querySelector('[data-divider="gt"]');
+      const oursDivider = slider.querySelector('[data-divider="ours"]');
+      const gtLabel = slider.querySelector('.slider-label-gt');
+      const oursLabel = slider.querySelector('.slider-label-ours');
+      const artdecoLabel = slider.querySelector('.slider-label-artdeco');
+      let gtBoundary = 33.3;
+      let oursBoundary = 66.7;
+      let activeDivider = null;
+
+      const update = () => {
+        slider.style.setProperty('--gt-end', `${gtBoundary}%`);
+        slider.style.setProperty('--ours-start', `${gtBoundary}%`);
+        slider.style.setProperty('--ours-end', `${oursBoundary}%`);
+        gtDivider.style.left = `${gtBoundary}%`;
+        oursDivider.style.left = `${oursBoundary}%`;
+        gtLabel.style.left = `${gtBoundary / 2}%`;
+        oursLabel.style.left = `${(gtBoundary + oursBoundary) / 2}%`;
+        artdecoLabel.style.left = `${(oursBoundary + 100) / 2}%`;
+        gtDivider.setAttribute('aria-valuenow', Math.round(gtBoundary));
+        oursDivider.setAttribute('aria-valuenow', Math.round(oursBoundary));
+      };
+
+      const moveDivider = (divider, clientX) => {
+        const bounds = slider.getBoundingClientRect();
+        const value = Math.max(0, Math.min(100, (clientX - bounds.left) / bounds.width * 100));
+        if (divider === 'gt') gtBoundary = Math.max(5, Math.min(oursBoundary - 5, value));
+        else oursBoundary = Math.min(95, Math.max(gtBoundary + 5, value));
+        update();
+      };
+
+      slider.querySelectorAll('.slider-divider').forEach(divider => {
+        divider.addEventListener('pointerdown', event => {
+          activeDivider = divider.dataset.divider;
+          divider.setPointerCapture(event.pointerId);
+          moveDivider(activeDivider, event.clientX);
+          event.preventDefault();
+        });
+        divider.addEventListener('pointermove', event => {
+          if (activeDivider) moveDivider(activeDivider, event.clientX);
+        });
+        divider.addEventListener('pointerup', () => { activeDivider = null; });
+        divider.addEventListener('pointercancel', () => { activeDivider = null; });
+        divider.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+          event.preventDefault();
+          moveDivider(divider.dataset.divider, slider.getBoundingClientRect().left +
+            (divider.dataset.divider === 'gt' ? gtBoundary : oursBoundary) / 100 * slider.offsetWidth +
+            (event.key === 'ArrowLeft' ? -slider.offsetWidth * 0.01 : slider.offsetWidth * 0.01));
+        });
+      });
+      update();
     });
 
 </script>
