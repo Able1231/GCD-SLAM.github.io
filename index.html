@@ -80,8 +80,18 @@
 </head>
 <body>
 
+<header class="site-header">
+  <a class="site-wordmark" href="#top" aria-label="GCD-SLAM home">GCD-SLAM</a>
+  <nav aria-label="Page sections">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#render-result">Results</a>
+    <a href="#comparisons">Comparisons</a>
+    <a href="#trajectory">Trajectory</a>
+  </nav>
+</header>
 
-<section class="hero">
+<section class="hero" id="top">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
@@ -167,7 +177,7 @@
 <!--  </div>-->
 <!--</section>-->
 
-<section class="section">
+<section class="section content-section" id="abstract">
   <div class="container is-max-desktop">
     <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
@@ -186,7 +196,7 @@
 
 
 
-<section class="section">
+<section class="section content-section" id="method">
   <div class="container is-max-desktop">
 
     <!-- Method. -->
@@ -264,7 +274,7 @@
 <!--</section>-->
 
 
-<section class="section">
+<section class="section content-section render-section" id="render-result">
   <div class="container is-max-desktop">
 
     <!-- Results. -->
@@ -272,7 +282,7 @@
       <div class="column is-full-width">
         <h2 class="title is-3 has-text-centered" style="margin-top: -30px">Render Result</h2>
 
-        <h3 class="title is-4">Nerf On-the-go Dataset</h3>
+        <h3 class="title is-5 dataset-title">Nerf On-the-go Dataset</h3>
 
         <div class="columns is-centered">
           <div class="column">
@@ -297,7 +307,7 @@
           </div>
         </div>
 
-        <h3 class="title is-4">WildGS-SLAM Dataset</h3>
+        <h3 class="title is-4 dataset-title">WildGS-SLAM Dataset</h3>
         <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="wildgs-tabs">
           <li class="nav-item active" data-tab-group="wildgs" data-sequence="ball"><a class="nav-link" onclick="switchSequence('wildgs','ball')">Ball</a></li>
           <li class="nav-item" data-tab-group="wildgs" data-sequence="crowd"><a class="nav-link" onclick="switchSequence('wildgs','crowd')">Crowd</a></li>
@@ -315,7 +325,7 @@
           <div class="tab-pane" data-sequence-group="wildgs" data-sequence="ANYmal1" style="display:none"><div class="video-comparison"><video id="wildgs_ANYmal1" loop playsinline muted preload="metadata" src="static/videos/wildgs_ANYmal1.mp4"></video><canvas id="wildgs_ANYmal1Merge" class="videoMerge"></canvas></div></div>
         </div>
 
-        <h3 class="title is-4" style="margin-top: 2rem">Bonn Dynamic Dataset</h3>
+        <h3 class="title is-4 dataset-title" style="margin-top: 2rem">Bonn Dynamic Dataset</h3>
         <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="bonn-tabs">
           <li class="nav-item active" data-tab-group="bonn" data-sequence="balloon"><a class="nav-link" onclick="switchSequence('bonn','balloon')">Balloon</a></li>
           <li class="nav-item" data-tab-group="bonn" data-sequence="balloon2"><a class="nav-link" onclick="switchSequence('bonn','balloon2')">Balloon2</a></li>
@@ -346,7 +356,7 @@
 
 
 
-<section class="section">
+<section class="section content-section comparisons-section" id="comparisons">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Visual Comparisons</h2>
     <div class="columns is-multiline">
@@ -422,7 +432,7 @@
 
 
 
-<section class="section">
+<section class="section content-section trajectory-section" id="trajectory">
   <div class="container is-max-desktop">
 
     <!-- Method -->
