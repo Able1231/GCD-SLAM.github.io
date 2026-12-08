@@ -140,6 +140,12 @@ body {
   font-family: "Times New Roman", Times, serif;
 }
 
+.sequence-tabs .nav-item.active > .nav-link {
+  color: #fff;
+  background-color: #343a40;
+  border-color: #343a40;
+}
+
 .publication-body img {
 }
 
