@@ -299,20 +299,20 @@
 
         <h3 class="title is-4">WildGS-SLAM Dataset</h3>
         <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="wildgs-tabs">
-          <li class="nav-item" data-tab-group="wildgs" data-sequence="ball"><a class="nav-link" onclick="switchSequence('wildgs','ball')">Ball</a></li>
+          <li class="nav-item active" data-tab-group="wildgs" data-sequence="ball"><a class="nav-link" onclick="switchSequence('wildgs','ball')">Ball</a></li>
           <li class="nav-item" data-tab-group="wildgs" data-sequence="crowd"><a class="nav-link" onclick="switchSequence('wildgs','crowd')">Crowd</a></li>
           <li class="nav-item" data-tab-group="wildgs" data-sequence="person_tracking"><a class="nav-link" onclick="switchSequence('wildgs','person_tracking')">Person</a></li>
           <li class="nav-item" data-tab-group="wildgs" data-sequence="racket"><a class="nav-link" onclick="switchSequence('wildgs','racket')">Racket</a></li>
           <li class="nav-item" data-tab-group="wildgs" data-sequence="umbrella"><a class="nav-link" onclick="switchSequence('wildgs','umbrella')">Umbrella</a></li>
-          <li class="nav-item active" data-tab-group="wildgs" data-sequence="ANYmal1"><a class="nav-link" onclick="switchSequence('wildgs','ANYmal1')">ANYmal1</a></li>
+          <li class="nav-item" data-tab-group="wildgs" data-sequence="ANYmal1"><a class="nav-link" onclick="switchSequence('wildgs','ANYmal1')">ANYmal1</a></li>
         </ul>
         <div class="tab-content sequence-content">
-          <div class="tab-pane active" data-sequence-group="wildgs" data-sequence="ANYmal1"><div class="video-comparison"><video id="wildgs_ANYmal1" loop playsinline muted preload="metadata" src="static/videos/wildgs_ANYmal1.mp4"></video><canvas id="wildgs_ANYmal1Merge" class="videoMerge"></canvas></div></div>
-          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="ball" style="display:none"><div class="video-comparison"><video id="wildgs_ball" loop playsinline muted preload="metadata" src="static/videos/wildgs_ball.mp4"></video><canvas id="wildgs_ballMerge" class="videoMerge"></canvas></div></div>
+          <div class="tab-pane active" data-sequence-group="wildgs" data-sequence="ball"><div class="video-comparison"><video id="wildgs_ball" loop playsinline muted preload="metadata" src="static/videos/wildgs_ball.mp4"></video><canvas id="wildgs_ballMerge" class="videoMerge"></canvas></div></div>
           <div class="tab-pane" data-sequence-group="wildgs" data-sequence="crowd" style="display:none"><div class="video-comparison"><video id="wildgs_crowd" loop playsinline muted preload="metadata" src="static/videos/wildgs_crowd.mp4"></video><canvas id="wildgs_crowdMerge" class="videoMerge"></canvas></div></div>
           <div class="tab-pane" data-sequence-group="wildgs" data-sequence="person_tracking" style="display:none"><div class="video-comparison"><video id="wildgs_person_tracking" loop playsinline muted preload="metadata" src="static/videos/wildgs_person_tracking.mp4"></video><canvas id="wildgs_person_trackingMerge" class="videoMerge"></canvas></div></div>
           <div class="tab-pane" data-sequence-group="wildgs" data-sequence="racket" style="display:none"><div class="video-comparison"><video id="wildgs_racket" loop playsinline muted preload="metadata" src="static/videos/wildgs_racket.mp4"></video><canvas id="wildgs_racketMerge" class="videoMerge"></canvas></div></div>
           <div class="tab-pane" data-sequence-group="wildgs" data-sequence="umbrella" style="display:none"><div class="video-comparison"><video id="wildgs_umbrella" loop playsinline muted preload="metadata" src="static/videos/wildgs_umbrella.mp4"></video><canvas id="wildgs_umbrellaMerge" class="videoMerge"></canvas></div></div>
+          <div class="tab-pane" data-sequence-group="wildgs" data-sequence="ANYmal1" style="display:none"><div class="video-comparison"><video id="wildgs_ANYmal1" loop playsinline muted preload="metadata" src="static/videos/wildgs_ANYmal1.mp4"></video><canvas id="wildgs_ANYmal1Merge" class="videoMerge"></canvas></div></div>
         </div>
 
         <h3 class="title is-4" style="margin-top: 2rem">Bonn Dynamic Dataset</h3>
@@ -351,50 +351,68 @@
     <h2 class="title is-3 has-text-centered">Visual Comparisons</h2>
     <div class="columns is-multiline">
       <div class="column is-half">
-        <div id="example1" class="bal-container-small">
-          <div class="bal-after"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        <div class="qualitative-comparison">
+          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_gt.png" alt="TUM desk ground truth"><figcaption>GT</figcaption></figure>
+          <div id="example1" class="bal-container-small">
+            <div class="bal-after"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_desk_1305031452.791720_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+          </div>
         </div>
         <p class="has-text-centered qualitative-caption">TUM · freiburg1_desk</p>
       </div>
       <div class="column is-half">
-        <div id="example2" class="bal-container-small">
-          <div class="bal-after"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        <div class="qualitative-comparison">
+          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_gt.png" alt="TUM floor ground truth"><figcaption>GT</figcaption></figure>
+          <div id="example2" class="bal-container-small">
+            <div class="bal-after"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/tum_floor_1305033527.670034_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+          </div>
         </div>
         <p class="has-text-centered qualitative-caption">TUM · freiburg1_floor</p>
       </div>
       <div class="column is-half">
-        <div id="example3" class="bal-container-small">
-          <div class="bal-after"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        <div class="qualitative-comparison">
+          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_000150_gt.jpg" alt="Waymo ground truth"><figcaption>GT</figcaption></figure>
+          <div id="example3" class="bal-container-small">
+            <div class="bal-after"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/waymo_10061305430875486848_1080_000_1100_000_000150_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+          </div>
         </div>
-        <p class="has-text-centered qualitative-caption">Waymo · 10061305430875486848_1080_000_1100_000 · frame 150</p>
+        <p class="has-text-centered qualitative-caption">Waymo · 10061305430875486848</p>
       </div>
       <div class="column is-half">
-        <div id="example4" class="bal-container-small">
-          <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        <div class="qualitative-comparison">
+          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_gt.jpg" alt="ScanNet scene 0059 ground truth"><figcaption>GT</figcaption></figure>
+          <div id="example4" class="bal-container-small">
+            <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0059_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+          </div>
         </div>
         <p class="has-text-centered qualitative-caption">ScanNet · scene0059_00</p>
       </div>
       <div class="column is-half">
-        <div id="example5" class="bal-container-small">
-          <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        <div class="qualitative-comparison">
+          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_gt.jpg" alt="ScanNet scene 0181 ground truth"><figcaption>GT</figcaption></figure>
+          <div id="example5" class="bal-container-small">
+            <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0181_00_000360_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+          </div>
         </div>
         <p class="has-text-centered qualitative-caption">ScanNet · scene0181_00</p>
       </div>
       <div class="column is-half">
-        <div id="example6" class="bal-container-small">
-          <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
-          <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
-          <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+        <div class="qualitative-comparison">
+          <figure class="qualitative-ground-truth"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_gt.jpg" alt="ScanNet scene 0207 ground truth"><figcaption>GT</figcaption></figure>
+          <div id="example6" class="bal-container-small">
+            <div class="bal-after"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_ours.png"><div class="bal-afterPosition afterLabel">Ours</div></div>
+            <div class="bal-before"><div class="bal-before-inset"><img src="static/images/gcd_qualitative/scannet_scene0207_00_000570_artdeco.png"><div class="bal-beforePosition beforeLabel">ARTDECO</div></div></div>
+            <div class="bal-handle"><span class="handle-left-arrow"></span><span class="handle-right-arrow"></span></div>
+          </div>
         </div>
         <p class="has-text-centered qualitative-caption">ScanNet · scene0207_00</p>
       </div>
@@ -413,9 +431,9 @@
 
         <h2 class="title is-3" style="margin-top: -20px"></h2>
 
-        <h3 class="title is-4 has-text-centered" style="margin-top: 20px; margin-bottom: 20px;">
+        <h2 class="title is-3 has-text-centered" style="margin-top: 20px; margin-bottom: 20px;">
           Trajectory
-        </h3>
+        </h2>
 
         <img src="static/videos/trj.jpg" class="center">
 
