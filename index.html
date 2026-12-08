@@ -287,7 +287,7 @@
         <div class="columns is-centered">
           <div class="column">
             <div class="video-container has-text-centered">
-              <video id="video_mocap1" controls preload="auto" height="100%">
+              <video id="video_mocap1" controls autoplay loop muted playsinline preload="auto" height="100%">
                 <source src="static/videos/patio.mp4" type="video/mp4">
                 Your browser does not support the video tag.
               </video>
@@ -297,7 +297,7 @@
           </div>
           <div class="column">
             <div class="video-container has-text-centered">
-              <video id="video_mocap2" controls preload="auto" height="100%">
+              <video id="video_mocap2" controls autoplay loop muted playsinline preload="auto" height="100%">
                 <source src="static/videos/patio_DA3.mp4" type="video/mp4">
                 Your browser does not support the video tag.
               </video>
@@ -307,7 +307,7 @@
           </div>
         </div>
 
-        <h3 class="title is-4 dataset-title">WildGS-SLAM Dataset</h3>
+        <h3 class="title is-5 dataset-title">WildGS-SLAM Dataset</h3>
         <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="wildgs-tabs">
           <li class="nav-item active" data-tab-group="wildgs" data-sequence="ball"><a class="nav-link" onclick="switchSequence('wildgs','ball')">Ball</a></li>
           <li class="nav-item" data-tab-group="wildgs" data-sequence="crowd"><a class="nav-link" onclick="switchSequence('wildgs','crowd')">Crowd</a></li>
@@ -325,7 +325,7 @@
           <div class="tab-pane" data-sequence-group="wildgs" data-sequence="ANYmal1" style="display:none"><div class="video-comparison"><video id="wildgs_ANYmal1" loop playsinline muted preload="metadata" src="static/videos/wildgs_ANYmal1.mp4"></video><canvas id="wildgs_ANYmal1Merge" class="videoMerge"></canvas></div></div>
         </div>
 
-        <h3 class="title is-4 dataset-title" style="margin-top: 2rem">Bonn Dynamic Dataset</h3>
+        <h3 class="title is-5 dataset-title" style="margin-top: 2rem">Bonn Dynamic Dataset</h3>
         <ul class="nav nav-tabs nav-fill nav-justified sequence-tabs" id="bonn-tabs">
           <li class="nav-item active" data-tab-group="bonn" data-sequence="balloon"><a class="nav-link" onclick="switchSequence('bonn','balloon')">Balloon</a></li>
           <li class="nav-item" data-tab-group="bonn" data-sequence="balloon2"><a class="nav-link" onclick="switchSequence('bonn','balloon2')">Balloon2</a></li>

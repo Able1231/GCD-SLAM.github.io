@@ -189,9 +189,10 @@ h2.publication-title {
 }
 
 .sequence-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
   margin: 0 0 1rem !important;
   padding: 0.35rem;
   border: 1px solid var(--page-line) !important;
@@ -199,9 +200,16 @@ h2.publication-title {
   background: #fff;
 }
 
-.sequence-tabs .nav-item { flex: 0 0 auto; }
+.sequence-tabs#bonn-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+.sequence-tabs .nav-item { min-width: 0; width: 100%; }
 
 .sequence-tabs .nav-link {
+  display: flex;
+  width: 100%;
+  min-height: 2.45rem;
+  align-items: center;
+  justify-content: center;
   padding: 0.45rem 0.85rem;
   border: 1px solid transparent !important;
   border-radius: 7px !important;
@@ -209,6 +217,8 @@ h2.publication-title {
   font-family: 'Noto Sans', sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
   transition: background 150ms ease, color 150ms ease;
 }
 
@@ -287,9 +297,15 @@ h2.publication-title {
   .site-header nav a { flex: 0 0 auto; font-size: 0.75rem; }
   .hero .hero-body { padding-top: 3rem; padding-bottom: 3rem; }
   .content-section { padding-right: 1rem; padding-left: 1rem; }
-  .sequence-tabs { gap: 0.15rem; }
+  .sequence-tabs,
+  .sequence-tabs#bonn-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.2rem; }
   .sequence-tabs .nav-link { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
   .sequence-content { padding: 0.35rem; }
+}
+
+@media (max-width: 430px) {
+  .sequence-tabs,
+  .sequence-tabs#bonn-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 
