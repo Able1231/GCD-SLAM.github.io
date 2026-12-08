@@ -110,7 +110,8 @@ body {
 .video-comparison {
   position: relative;
   display: block;
-  width: 100%;
+  width: 50%;
+  max-width: 640px;
   overflow: hidden;
   margin: 0 auto;
   background: #111;
@@ -126,6 +127,12 @@ body {
   height: auto;
   cursor: ew-resize;
   touch-action: pan-y;
+}
+
+@media (max-width: 768px) {
+  .video-comparison {
+    width: 100%;
+  }
 }
 
 .sequence-tabs .nav-link,

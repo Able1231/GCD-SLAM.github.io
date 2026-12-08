@@ -67,9 +67,7 @@
         pane.classList.toggle('active', active);
         const video = pane.querySelector('video');
         if (video && !active) video.pause();
-        if (video && active) {
-          video.play().then(() => resizeAndPlay(video)).catch(() => {});
-        }
+        if (video && active) resizeAndPlay(video);
       });
       document.querySelectorAll(`[data-tab-group="${group}"]`).forEach(tab => {
         tab.classList.toggle('active', tab.dataset.sequence === sequence);
@@ -509,10 +507,8 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const initialVideo = document.querySelector('.tab-pane.active .video-comparison video');
-      if (initialVideo) {
-        initialVideo.play().then(() => resizeAndPlay(initialVideo)).catch(() => {});
-      }
+      document.querySelectorAll('.tab-pane.active .video-comparison video')
+        .forEach(resizeAndPlay);
     });
     new BeforeAfter({
         id: '#example1'

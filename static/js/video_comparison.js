@@ -2,7 +2,7 @@ const videoComparisonStates = new WeakMap();
 
 function resizeAndPlay(video) {
   const canvas = document.getElementById(`${video.id}Merge`);
-  if (!canvas || video.videoWidth < 2 || !video.videoHeight) return;
+  if (!canvas) return;
 
   let state = videoComparisonStates.get(video);
   if (!state) {
@@ -19,13 +19,28 @@ function resizeAndPlay(video) {
     canvas.addEventListener('pointerdown', updatePosition);
     video.addEventListener('play', () => drawComparison(video, canvas, state));
     video.addEventListener('pause', () => { state.running = false; });
-    video.addEventListener('loadedmetadata', () => sizeComparisonCanvas(video, canvas));
+    video.addEventListener('loadedmetadata', () => {
+      sizeComparisonCanvas(video, canvas);
+      drawComparison(video, canvas, state);
+    });
+    video.addEventListener('loadeddata', () => drawComparison(video, canvas, state));
+  }
+
+  video.style.display = 'none';
+  if (video.videoWidth < 2 || !video.videoHeight) {
+    video.play().then(() => {
+      sizeComparisonCanvas(video, canvas);
+      drawComparison(video, canvas, state);
+    }).catch(() => {});
+    return;
   }
 
   sizeComparisonCanvas(video, canvas);
-  video.style.display = 'none';
-  if (video.paused) video.play().catch(() => {});
-  drawComparison(video, canvas, state);
+  if (video.paused) {
+    video.play().then(() => drawComparison(video, canvas, state)).catch(() => {});
+  } else {
+    drawComparison(video, canvas, state);
+  }
 }
 
 function sizeComparisonCanvas(video, canvas) {
