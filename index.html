@@ -88,6 +88,7 @@
     <a href="#render-result">Results</a>
     <a href="#comparisons">Comparisons</a>
     <a href="#trajectory">Trajectory</a>
+    <a href="#statistics">Statistics</a>
   </nav>
 </header>
 
@@ -456,6 +457,94 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section class="section content-section statistics-section" id="statistics">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Submap and Loop Statistics</h2>
+    <p class="statistics-note has-text-centered">Each entry reports the number of submaps followed by the number of accepted loop closures.</p>
+
+    <div class="statistics-grid">
+      <article class="statistics-card statistics-card-wide">
+        <h3>TUM RGB-D</h3>
+        <div class="statistics-table-wrap">
+          <table class="statistics-table">
+            <caption>Sequences in TUM RGB-D · Sturm et al., 2012</caption>
+            <thead>
+              <tr>
+                <th scope="col">360</th>
+                <th scope="col">desk</th>
+                <th scope="col">desk2</th>
+                <th scope="col">floor</th>
+                <th scope="col">plant</th>
+                <th scope="col">room</th>
+                <th scope="col">rpy</th>
+                <th scope="col">teddy</th>
+                <th scope="col">xyz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>6 (2)</td><td>3 (1)</td><td>4 (2)</td><td>5 (1)</td><td>5 (2)</td>
+                <td>8 (2)</td><td>4 (1)</td><td>7 (1)</td><td>3 (1)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="statistics-card statistics-card-wide">
+        <h3>ScanNet</h3>
+        <div class="statistics-table-wrap">
+          <table class="statistics-table">
+            <caption>Sequences in ScanNet · Dai et al., 2017</caption>
+            <thead>
+              <tr>
+                <th scope="col">0000</th><th scope="col">0059</th><th scope="col">0106</th>
+                <th scope="col">0169</th><th scope="col">0181</th><th scope="col">0207</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>14 (5)</td><td>6 (2)</td><td>6 (1)</td><td>5 (1)</td><td>6 (1)</td><td>8 (3)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="statistics-card">
+        <h3>WildGS-SLAM</h3>
+        <div class="statistics-table-wrap">
+          <table class="statistics-table">
+            <caption>Sequences in WildGS-SLAM · Zheng et al., 2025</caption>
+            <thead>
+              <tr>
+                <th scope="col">ANY1</th><th scope="col">Ball</th><th scope="col">Crowd</th><th scope="col">Person</th>
+                <th scope="col">Racket</th><th scope="col">Stones</th><th scope="col">Tab1</th><th scope="col">Umbrella</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>2 (0)</td><td>4 (2)</td><td>5 (2)</td><td>4 (2)</td><td>4 (2)</td><td>4 (2)</td><td>3 (1)</td><td>3 (1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="statistics-card">
+        <h3>DROID-W</h3>
+        <div class="statistics-table-wrap">
+          <table class="statistics-table">
+            <caption>Sequences in DROID-W · Li et al., 2026</caption>
+            <thead>
+              <tr><th scope="col">downtown2</th><th scope="col">downtown3</th><th scope="col">downtown4</th><th scope="col">downtown5</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>10 (1)</td><td>9 (1)</td><td>9 (1)</td><td>7 (0)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
