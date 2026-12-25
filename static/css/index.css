@@ -300,6 +300,7 @@ h2.publication-title {
 }
 
 .sequence-tabs#bonn-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+.sequence-tabs#wildgs-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
 
 .sequence-tabs > .nav-item { flex: initial !important; min-width: 0; width: auto; }
 
@@ -398,6 +399,8 @@ h2.publication-title {
   .content-section { padding-right: 1rem; padding-left: 1rem; }
   .sequence-tabs,
   .sequence-tabs#bonn-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.2rem; }
+  .sequence-tabs#wildgs-tabs { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 0.12rem; padding: 0.2rem; }
+  .sequence-tabs#wildgs-tabs .nav-link { padding: 0.3rem 0.1rem; font-size: 0.62rem; }
   .sequence-tabs .nav-link { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
   .sequence-content { padding: 0.35rem; }
 }
